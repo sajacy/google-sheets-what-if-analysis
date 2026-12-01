@@ -14,7 +14,7 @@ All calculations run securely and privately in your Google Sheet.
 
 ### Install Add-On
 
-1. Install the add-on from the [Chrome Web Store](https://workspace.google.com/marketplace/app/whatif/430660745752).
+1. Install the add-on from the [Google Workspace Marketplace](https://workspace.google.com/marketplace/app/whatif/430660745752).
 2. Open your spreadsheet and click **Extensions > What-If Analysis > Open Sidebar** (or **What-If Analysis > Open Sidebar**).
 3. Specify the table range and target input cells, then select **Save & Calc**.
 
