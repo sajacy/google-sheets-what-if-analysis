@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What-If Analysis - Google Sheets Add-On</title>
+  <link rel="icon" type="image/png" href="img/whatif-32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header-banner">
+    <div class="logo-container" title="Original 2018 logo">
+      <img class="logo-img logo-new" src="img/whatif-128.png" alt="What-If Analysis Logo" width="128" height="128">
+      <img class="logo-img logo-old" src="img/whatif-128-orig.png" alt="Original What-If Analysis Logo" width="128" height="128">
+    </div>
+    <div>
+      <h1>What-If Analysis</h1>
+    </div>
+  </div>
+  <div class="subtitle">Data Tables for sensitivity analysis and "what-if" scenario evaluation in Google Sheets.</div>
+
+  <div class="row">
+    <div class="column" style="flex: 1.1;">
+      <h2>Overview</h2>
+      <p>When modeling financial projections, loan amortizations, or stepped tax calculations, outputs frequently depend on a sequence of formulas spread across multiple cells. In such models, evaluating different assumptions requires either duplicating the calculation structure across dozens of cells or testing scenarios manually.</p>
+
+      <p>What-If Analysis provides automated one-variable and two-variable Data Tables. The add-on substitutes test values into defined input cells, reads the resulting model outputs, and populates a structured results table.</p>
+
+      <p>All calculations run securely and privately in your Google Sheet.</p>
+    </div>
+
+    <div class="column" style="flex: 0.9;">
+      <div class="feature-card">
+        <img src="img/feature-workflow-hero.png" alt="What-If Analysis Workflow in Google Sheets">
+        <div class="feature-caption">Sensitivity matrices evaluated using the sidebar manager.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Example Configurations</h2>
+
+  <h3>1. Two-Variable (Bivariate) Matrix</h3>
+  <p>Evaluates a single model output against two variable inputs arranged along the row and column axes:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="background-color: #dbeafe; color: #1e3a8a;">Formula: =B10 (Model Output)</th>
+        <th>Term: 10 Years</th>
+        <th>Term: 20 Years</th>
+        <th>Term: 30 Years</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>APR: 3.0%</strong></td>
+        <td>-$34,794.53</td>
+        <td>-$111,214.52</td>
+        <td>-$128,497.39</td>
+      </tr>
+      <tr>
+        <td><strong>APR: 4.0%</strong></td>
+        <td>-$46,741.94</td>
+        <td>-$152,991.85</td>
+        <td>-$178,246.28</td>
+      </tr>
+      <tr>
+        <td><strong>APR: 5.0%</strong></td>
+        <td>-$58,808.37</td>
+        <td>-$196,762.13</td>
+        <td>-$231,134.73</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Place your model output formula or cell reference in the top-left cell of the table range.</li>
+    <li>Place row test values across the top header row.</li>
+    <li>Place column test values down the leftmost column.</li>
+    <li>Select the table range, assign the corresponding input cells in the sidebar, and run the calculation.</li>
+  </ul>
+
+  <h3>2. One-Variable (Univariate) Sweep</h3>
+  <p>Varies a single input variable down a column while computing one or more model outputs simultaneously. Place your target output formulas in the top row directly above the result columns:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="background-color: #eaeaea;">[Optional Label]</th>
+        <th style="background-color: #dbeafe; color: #1e3a8a;">Formula 1: =B6 (Monthly Pmt)</th>
+        <th style="background-color: #dbeafe; color: #1e3a8a;">Formula 2: =B10 (Total Interest)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Test Value: 3.0%</strong></td>
+        <td>$1,051.38</td>
+        <td>-$128,497.39</td>
+      </tr>
+      <tr>
+        <td><strong>Test Value: 4.0%</strong></td>
+        <td>$1,189.57</td>
+        <td>-$178,246.28</td>
+      </tr>
+      <tr>
+        <td><strong>Test Value: 5.0%</strong></td>
+        <td>$1,336.49</td>
+        <td>-$231,134.73</td>
+      </tr>
+      <tr>
+        <td><strong>Test Value: 6.0%</strong></td>
+        <td>$1,491.42</td>
+        <td>-$286,910.92</td>
+      </tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Where formulas go:</strong> Put your formula (or a direct cell reference to the model output, such as <code>=B6</code> or <code>=B10</code>) in the <strong>top row</strong> of each output column (columns 2, 3, etc.). The tool reads these formulas to calculate what fills in the cells below.</li>
+    <li><strong>Where test values go:</strong> Enter your input values down the <strong>leftmost column</strong> starting in row 2.</li>
+    <li><strong>Top-left cell:</strong> Can be left blank or contain a descriptive text header for the input column.</li>
+    <li><strong>Sidebar setup:</strong> Designate the driving variable cell in <strong>Column Input</strong>, leave Row Input blank, and select <strong>Save &amp; Calc</strong>.</li>
+    <li><strong>Row-oriented sweeps:</strong> If your test values run horizontally across a row instead, place your formulas down the leftmost column, test values across the top row, and assign the target cell to <strong>Row Input</strong>.</li>
+  </ul>
+
+  <h2>Key Features</h2>
+
+  <div class="row">
+    <div class="column">
+      <div class="feature-card">
+        <img src="img/feature-named-ranges.png" alt="Named Ranges and Range Selection Tools">
+        <div class="feature-caption">Support for Named Ranges with one-click range capture and cell focus.</div>
+      </div>
+      <h4>Named Ranges and Interactive Range Tools</h4>
+      <ul>
+        <li><strong>Named Range Resolution:</strong> Accept workbook and sheet-scoped Named Ranges (such as <code>Example1DataTableRange</code> and <code>InterestRate</code>). If you insert rows or restructure sheets, Named Ranges prevent references from breaking.</li>
+        <li><strong>One-Click Range Capture:</strong> Click the grid icon next to any field to pull the active sheet selection into your configuration.</li>
+        <li><strong>Cell Focus:</strong> Click the eye icon next to any coordinate to jump directly to the target range in the sheet.</li>
+      </ul>
+    </div>
+
+    <div class="column">
+      <div class="feature-card">
+        <img src="img/feature-power-tools.png" alt="Power Tools and JSON Configuration Portability">
+        <div class="feature-caption">Power Tools panel for backup, restoration, and configuration portability.</div>
+      </div>
+      <h4>Power Tools and Portability</h4>
+      <ul>
+        <li><strong>Configuration Portability:</strong> View and export all table configurations as structured text records to back up scenarios or migrate setups between workbooks.</li>
+        <li><strong>Revert to Last Save:</strong> Discard experimental table edits and restore the last saved configuration state with one click.</li>
+        <li><strong>Batch Management:</strong> Save, delete, rename, and reorder multiple tables across sheets from a single unified panel.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Practical Modeling Considerations</h2>
+
+  <div class="tip-box">
+    <h4>1. When to use Data Tables versus direct formulas</h4>
+    <p>For simple single-step relationships, writing direct formulas across the grid calculates faster. What-If Data Tables are designed for multi-cell dependencies, loan schedules, or tiered bracket lookups where condensing the logic into a single formula is impractical or difficult to audit.</p>
+  </div>
+
+  <div class="tip-box">
+    <h4>2. Multi-output evaluation in one sweep</h4>
+    <p>In one-variable tables, multiple formulas can be positioned across adjacent output columns. A single parameter sweep can evaluate multiple related metrics side by side without setting up separate tables.</p>
+  </div>
+
+  <div class="tip-box">
+    <h4>3. Manual recalculation preserves performance</h4>
+    <p>Tables do not recalculate on every keystroke. This prevents large scenario tables from introducing spreadsheet calculation latency during normal edits. When base assumptions change, recalculation is triggered on demand through the sidebar.</p>
+  </div>
+
+  <h2>Working Example Spreadsheet</h2>
+  <p>You can make a copy of the <a href="https://docs.google.com/spreadsheets/d/1kQ8y3DsnCilScNda1AIcV_-M7TIAWSkdlF__ceZ-W7U/edit?gid=1909248277#gid=1909248277" target="_blank" rel="noopener noreferrer">Reference Example Spreadsheet</a> to inspect working models for:</p>
+  <ul>
+    <li>Loan Amortization: Evaluating interest rates and terms against monthly payments and cumulative interest.</li>
+    <li>Tax Liability Schedules: Measuring progressive tax impacts across filing statuses and income tiers.</li>
+  </ul>
+
+  <h2>Getting Started</h2>
+  <ol>
+    <li>Install the add-on from the <a href="https://workspace.google.com/marketplace/app/whatif/430660745752" target="_blank" rel="noopener noreferrer">Google Workspace Marketplace</a>.</li>
+    <li>Open your spreadsheet, click <strong>What-If Analysis &gt; Open Sidebar</strong>.</li>
+    <li>Specify the table range and the target input cells, then select <strong>Save &amp; Calc</strong>.</li>
+  </ol>
+
+  <h2>Support</h2>
+  <p>What-If Analysis is provided as an open-source project, and community contributions are welcome on <a href="https://github.com/sajacy/google-sheets-what-if-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>. If you need support, encounter a bug, or have a feature request, please log in to GitHub and <a href="https://github.com/sajacy/google-sheets-what-if-analysis/issues" target="_blank" rel="noopener noreferrer">file an issue</a>.</p>
+
+  <footer>
+    <a href="index.html">Home</a> | <a href="privacy_policy.html">Privacy Policy</a> | <a href="tos.html">Terms of Service</a> | <a href="https://github.com/sajacy/google-sheets-what-if-analysis" target="_blank" rel="noopener noreferrer">GitHub Project</a>
+  </footer>
+</body>
+</html>
