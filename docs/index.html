@@ -9,10 +9,10 @@
 </head>
 <body>
   <div class="header-banner">
-    <div class="logo-container" title="Original 2018 logo">
+    <a class="logo-container" href="addons1-demo.html" title="Original 2018 logo" style="display: block;">
       <img class="logo-img logo-new" src="img/whatif-128.png" alt="What-If Analysis Logo" width="128" height="128">
       <img class="logo-img logo-old" src="img/whatif-128-orig.png" alt="Original What-If Analysis Logo" width="128" height="128">
-    </div>
+    </a>
     <div>
       <h1>What-If Analysis</h1>
     </div>
@@ -186,5 +186,26 @@
   <footer>
     <a href="index.html">Home</a> | <a href="privacy_policy.html">Privacy Policy</a> | <a href="tos.html">Terms of Service</a> | <a href="https://github.com/sajacy/google-sheets-what-if-analysis" target="_blank" rel="noopener noreferrer">GitHub Project</a>
   </footer>
+  <script>
+    (function () {
+      const logo = document.querySelector('.logo-container');
+      const oldLogo = logo && logo.querySelector('.logo-old');
+      if (!logo || !oldLogo) return;
+
+      let revealed = false;
+      oldLogo.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'opacity' && getComputedStyle(oldLogo).opacity === '1') {
+          revealed = true;
+        }
+      });
+      logo.addEventListener('mouseleave', () => { revealed = false; });
+      logo.addEventListener('click', (e) => {
+        if (!revealed) e.preventDefault();
+      });
+      logo.addEventListener('dblclick', () => {
+        window.location.href = logo.href;
+      });
+    })();
+  </script>
 </body>
 </html>

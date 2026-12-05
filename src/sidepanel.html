@@ -5,14 +5,13 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Source Code Pro" />
 
-    <style>
+    <style id="coreLayout">
     #confirmation {
       box-sizing: border-box;
       width: calc(100% - 24px);
       max-width: 340px;
       padding: 0;
       border: 1px solid #dee2e6;
-      border-radius: 6px;
       background: white;
       color: #212529;
       box-shadow: 0 8px 24px #0004;
@@ -38,14 +37,6 @@
       gap: 8px;
       padding: 10px 16px;
       border-top: 1px solid #dee2e6;
-    }
-
-    #header {
-      padding:10px;
-      margin: 0;
-      background-color: #4c8bf5;
-      font: bold 16px/24px Roboto,Helvetica,Arial,sans-serif;
-      color: white;
     }
 
     #header > div {
@@ -84,11 +75,14 @@
       gap: 4px;
     }
 
-    #menuItems label {
+    #menuItems label,
+    .editor label.inlineOption {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       padding: 4px;
+      margin-top: 0;
+      cursor: pointer;
     }
 
     #advancedDt:not([open]) {
@@ -118,8 +112,33 @@
       right: 8px;
     }
 
+    details[open] {
+      box-sizing: border-box;
+      overflow-y: auto;
+      position: absolute;
+      width: 100%;
+      top: 0px;
+      bottom: 0px;
+      z-index: 999;
+      background-color: #fff;
+    }
+
     details[open] > summary {
       padding-right: 40px;
+    }
+
+    details[open] summary.button {
+      display: none;
+    }
+
+    details[open] > summary .dragHandle {
+      display: none;
+    }
+
+    .editor > div {
+      display: flex;
+      margin: 2px 0px 16px 0px;
+      justify-content: space-between;
     }
 
     .editor > div.actions {
@@ -134,7 +153,6 @@
       left: 0px;
       width: 100%;
       padding: 8px;
-      font: 12px/24px Roboto,Helvetica,Arial,sans-serif;
       background-color: #ffe395;
       display: none;
       z-index: 1001;
@@ -151,40 +169,67 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
+    </style>
+
+    <style id="modernTheme">
+    :root {
+      --bg: #fff;
+      --surface: #F6F6F6;
+      --header-bg: #4c8bf5;
+      --header-fg: #fff;
+      --accent: #4c8bf5;
+      --border: #ddd;
+      --muted: #666;
+      --danger: #b3261e;
+      --danger-hover: #fce8e6;
+      --radius: 4px;
+    }
+
+    #confirmation {
+      border-radius: 6px;
+    }
+
+    #header {
+      padding: 10px;
+      margin: 0;
+      background-color: var(--header-bg);
+      font: bold 16px/24px Roboto,Helvetica,Arial,sans-serif;
+      color: var(--header-fg);
+    }
+
+    #message {
+      font: 12px/24px Roboto,Helvetica,Arial,sans-serif;
+    }
 
     details summary.button {
       margin: 8px !important;
     }
 
-    details[open] summary.button {
-      display:none;
-    }
-
     button.delete {
-      color: #b3261e;
+      color: var(--danger);
     }
 
     button.delete:hover {
-      background: #fce8e6;
+      background: var(--danger-hover);
     }
 
     details {
-      border-bottom:1px solid #ddd;
+      border-bottom: 1px solid var(--border);
       user-select: text;
     }
 
     details summary {
       margin: 0;
-      background-color: #fff;
+      background-color: var(--bg);
       padding: 10px 12px 8px 12px;
       font: 14px/24px Roboto,Helvetica,Arial,sans-serif;
-      cursor:pointer;
+      cursor: pointer;
       list-style: none;
       user-select: none;
     }
 
     .dragHandle {
-      color: #666;
+      color: var(--muted);
       cursor: grab;
       font-weight: bold;
       user-select: none;
@@ -194,16 +239,12 @@
       cursor: grabbing;
     }
 
-    details[open] > summary .dragHandle {
-      display: none;
-    }
-
     summary.dropBefore {
-      box-shadow: inset 0 2px #4c8bf5;
+      box-shadow: inset 0 2px var(--accent);
     }
 
     summary.dropAfter {
-      box-shadow: inset 0 -2px #4c8bf5;
+      box-shadow: inset 0 -2px var(--accent);
     }
 
     details summary:hover {
@@ -215,22 +256,10 @@
       display: none;
     }
 
-    details[open] {
-      box-sizing: border-box;
-      overflow-y: auto;
-      position: absolute;
-      width: 100%;
-      top: 0px;
-      bottom: 0px;
-      z-index: 999;
-      background-color: #fff;
-    }
-
     details[open] summary {
       background-color: #d6e6ffde !important;
-      text-shadow: #666 0px 0px 1px;
+      text-shadow: var(--muted) 0px 0px 1px;
     }
-
 
     details .editor {
       box-sizing: border-box;
@@ -239,33 +268,34 @@
       overflow: hidden;
     }
 
-    .editor>div {
-      display: flex;
-      margin: 2px 0px 16px 0px;
-      justify-content: space-between;
-    }
-
     .editor label {
       display: block;
       margin-top: 16px;
-      color: #666;
+      color: var(--muted);
       font-size: 11px;
       line-height: 11px;
     }
 
-    .editor input {
+    .editor label.inlineOption {
+      font-size: 12px;
+      line-height: 18px;
+      color: #222;
+      padding: 0;
+    }
+
+    .editor input:not([type="checkbox"]) {
       height: 24px;
       line-height: 22px;
       width: 100%;
       outline: 0;
       border-width: 0 0 1px;
-      background-color: #F6F6F6;
+      background-color: var(--surface);
       box-sizing: border-box;
       font: 13px Roboto,Helvetica,Arial,sans-serif;
     }
 
-    .editor input:focus {
-      border-color: #4c8bf5;
+    .editor input:not([type="checkbox"]):focus {
+      border-color: var(--accent);
       border-width: 0 0 2px;
     }
 
@@ -275,7 +305,7 @@
 
     button, .button {
       font: 12px/12px Roboto,Helvetica,Arial,sans-serif;
-      border-radius: 4px;
+      border-radius: var(--radius);
       margin: 0px !important;
       cursor: pointer;
     }
@@ -287,23 +317,23 @@
     }
 
     button i + span, .button i + span {
-      width:100%;
+      width: 100%;
       line-height: 24px;
     }
 
     a {
       font-size: 11px;
-      line-height:24px;
+      line-height: 24px;
     }
 
     details textarea {
       margin: 4px 0px 4px 0px;
-      height:120px;
-      width:100%;
+      height: 120px;
+      width: 100%;
       font: 12px Source Code Pro, Roboto Mono, Lucida Console, monospace;
       border: none;
       outline: none;
-      background-color: #F6F6F6;
+      background-color: var(--surface);
     }
     </style>
   </head>
@@ -372,6 +402,9 @@
               <label>JSON</label>
               <textarea style="height:300px !important" id="allDt"></textarea>
             </span>
+            <div>
+              <label class="inlineOption"><input type="checkbox" id="legacyTheme"> Classic UI (add-ons1.css)</label>
+            </div>
             <div class="actions">
               <button id="saveAll" class="blue">Import</button>
             </div>
@@ -904,7 +937,21 @@
         });
       }
 
+      function applyTheme(legacy) {
+        const modernTheme = document.querySelector("#modernTheme");
+        if (modernTheme) modernTheme.disabled = legacy;
+        if (DOMRefs.legacyTheme) DOMRefs.legacyTheme.checked = legacy;
+        try { localStorage.setItem("whatif.legacyTheme", legacy ? "1" : "0"); } catch (e) {}
+      }
+
       function init() {
+        let useLegacy = false;
+        try { useLegacy = localStorage.getItem("whatif.legacyTheme") === "1"; } catch (e) {}
+        applyTheme(useLegacy);
+        if (DOMRefs.legacyTheme) {
+          DOMRefs.legacyTheme.onchange = () => applyTheme(DOMRefs.legacyTheme.checked);
+        }
+
         DOMRefs.confirmation.onclose = resolveConfirmation;
         // wire up hamburger menu:
         const menuButton = document.querySelector("#whatifMenu");
@@ -957,7 +1004,8 @@
         cancelAdvanced: document.querySelector("#cancelAdvanced"),
         copyToClipboard: document.querySelector("#copyToClipboard"),
         allDt: document.querySelector("#allDt"),
-        dtReload: document.querySelector("#dtReload")
+        dtReload: document.querySelector("#dtReload"),
+        legacyTheme: document.querySelector("#legacyTheme")
       }
 
       init();

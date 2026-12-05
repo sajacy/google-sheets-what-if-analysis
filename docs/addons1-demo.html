@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Workspace add-ons1.css — Component Catalog</title>
+  <link rel="icon" type="image/png" href="img/whatif-32.png">
+  <link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css">
+  <style>
+    /* Catalog shell styles (scoped to .catalog-* so add-ons1.css shines untouched inside .catalog-preview) */
+    :root {
+      --cat-bg: #f8f9fa;
+      --cat-surface: #ffffff;
+      --cat-border: #dee2e6;
+      --cat-muted: #6c757d;
+      --cat-text: #212529;
+      --cat-accent: #1a73e8;
+      --cat-accent-soft: #e8f0fe;
+      --cat-code-bg: #f6f8fa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body.catalog-body {
+      background: var(--cat-bg);
+      color: var(--cat-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Top bar */
+    .catalog-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: var(--cat-surface);
+      border-bottom: 1px solid var(--cat-border);
+    }
+
+    .catalog-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--cat-text);
+    }
+
+    .catalog-brand code {
+      background: var(--cat-accent-soft);
+      color: #174ea6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .catalog-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .catalog-search {
+      width: 240px;
+      height: 32px !important;
+      padding: 6px 10px !important;
+      border: 1px solid var(--cat-border) !important;
+      border-radius: 6px !important;
+      font-size: 13px !important;
+      background: var(--cat-bg) !important;
+    }
+
+    .catalog-search:focus {
+      background: var(--cat-surface) !important;
+      border-color: var(--cat-accent) !important;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12) !important;
+    }
+
+    /* Layout */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      max-width: 1240px;
+      margin: 0 auto;
+      gap: 32px;
+      padding: 28px 24px 64px;
+    }
+
+    /* Sidebar nav */
+    .catalog-nav {
+      position: sticky;
+      top: 76px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .catalog-nav-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cat-muted);
+      padding: 12px 12px 4px;
+    }
+
+    .catalog-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: var(--cat-text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .catalog-nav-link:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .catalog-nav-link.is-active {
+      background: var(--cat-accent-soft);
+      color: #174ea6;
+      font-weight: 600;
+    }
+
+    .catalog-nav-count {
+      font-size: 11px;
+      color: var(--cat-muted);
+    }
+
+    /* Main content */
+    .catalog-main {
+      min-width: 0;
+    }
+
+    .catalog-section {
+      display: none;
+    }
+
+    .catalog-section.is-visible {
+      display: block;
+    }
+
+    .catalog-section + .catalog-section {
+      margin-top: 40px;
+    }
+
+    .catalog-section-header {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cat-border);
+    }
+
+    .catalog-section-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--cat-text);
+      font-family: inherit;
+    }
+
+    .catalog-section-desc {
+      margin: 0;
+      color: var(--cat-muted);
+      font-size: 14px;
+    }
+
+    /* Demo cards */
+    .catalog-card {
+      background: var(--cat-surface);
+      border: 1px solid var(--cat-border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .catalog-card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #fcfcfd;
+      border-bottom: 1px solid var(--cat-border);
+    }
+
+    .catalog-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cat-text);
+    }
+
+    .catalog-card-caption {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--cat-muted);
+    }
+
+    .catalog-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .catalog-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f1f3f5;
+      color: #495057;
+      border: 1px solid #e9ecef;
+    }
+
+    .catalog-preview {
+      padding: 28px 24px;
+      background: #ffffff;
+    }
+
+    .catalog-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+
+    .catalog-sample-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px dashed #e9ecef;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .catalog-sample-caption {
+      font-size: 11px;
+      color: var(--cat-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .catalog-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      background: var(--cat-code-bg);
+      border-top: 1px solid var(--cat-border);
+    }
+
+    .catalog-toggle-btn {
+      background: transparent !important;
+      border: 1px solid var(--cat-border) !important;
+      border-radius: 5px !important;
+      color: #495057 !important;
+      font-family: inherit !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      height: 26px !important;
+      line-height: 24px !important;
+      padding: 0 10px !important;
+      cursor: pointer !important;
+    }
+
+    .catalog-toggle-btn:hover {
+      background: #ffffff !important;
+      color: var(--cat-text) !important;
+    }
+
+    .catalog-code {
+      display: none;
+      margin: 0;
+      padding: 16px 20px;
+      background: #f6f8fa;
+      border-top: 1px solid var(--cat-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #24292f;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .catalog-code.is-open {
+      display: block;
+    }
+
+    /* Sandbox frames for position:absolute helpers and .sidebar */
+    .catalog-pos-stage {
+      position: relative;
+      height: 170px;
+      border: 1px dashed #ced4da;
+      border-radius: 6px;
+      background: #fafbfc;
+    }
+
+    .catalog-pos-pill {
+      padding: 6px 10px;
+      margin: 10px;
+      background: #e8f0fe;
+      border: 1px solid #aecbfa;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #174ea6;
+    }
+
+    .catalog-sidebar-frame {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+      height: 410px;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .catalog-sidebar-frame .sidebar {
+      top: 0;
+      bottom: 48px;
+    }
+
+    .catalog-sidebar-frame .bottom {
+      width: 100%;
+      padding: 10px 12px;
+      border-top: 1px solid #ebebeb;
+      background: #fafafa;
+      box-sizing: border-box;
+    }
+
+    .catalog-empty {
+      display: none;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--cat-muted);
+      background: var(--cat-surface);
+      border: 1px solid var(--cat-border);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .catalog-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .catalog-nav-heading {
+        width: 100%;
+      }
+      .catalog-search {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body class="catalog-body">
+
+  <header class="catalog-topbar">
+    <div class="catalog-brand">
+      <span>Google Apps Script</span>
+      <code>add-ons1.css</code>
+      <span>Component Catalog</span>
+    </div>
+    <div class="catalog-topbar-actions">
+      <input id="catalogSearch" class="catalog-search" type="search" placeholder="Filter components..." aria-label="Filter components">
+      <a class="catalog-toggle-btn" href="#all" data-route="all" style="text-decoration:none;display:inline-flex;align-items:center;">View All</a>
+    </div>
+  </header>
+
+  <div class="catalog-layout">
+    <nav class="catalog-nav" aria-label="Catalog navigation">
+      <div class="catalog-nav-heading">Overview</div>
+      <a class="catalog-nav-link" href="#overview" data-route="overview">Introduction</a>
+      <a class="catalog-nav-link" href="#all" data-route="all">All Components</a>
+
+      <div class="catalog-nav-heading">Foundations</div>
+      <a class="catalog-nav-link" href="#typography" data-route="typography">Typography <span class="catalog-nav-count">3</span></a>
+      <a class="catalog-nav-link" href="#containers" data-route="containers">Containers &amp; Layout <span class="catalog-nav-count">3</span></a>
+      <a class="catalog-nav-link" href="#tables" data-route="tables">Tables <span class="catalog-nav-count">2</span></a>
+
+      <div class="catalog-nav-heading">Controls</div>
+      <a class="catalog-nav-link" href="#buttons" data-route="buttons">Buttons <span class="catalog-nav-count">3</span></a>
+      <a class="catalog-nav-link" href="#forms" data-route="forms">Forms &amp; Inputs <span class="catalog-nav-count">3</span></a>
+
+      <div class="catalog-nav-heading">Composite</div>
+      <a class="catalog-nav-link" href="#playground" data-route="playground">Sidebar Mockup <span class="catalog-nav-count">1</span></a>
+    </nav>
+
+    <main class="catalog-main">
+
+      <!-- OVERVIEW -->
+      <section class="catalog-section" data-section="overview">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Google Workspace Add-ons Stylesheet</h2>
+          <p class="catalog-section-desc">
+            Interactive SPA catalog demonstrating every style in <code>https://ssl.gstatic.com/docs/script/css/add-ons1.css</code>.
+            Select a category on the left, filter by class/element name, or inspect the HTML snippets below each preview.
+          </p>
+        </div>
+
+        <div class="catalog-card" data-keywords="overview intro stylesheet link">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Stylesheet Import</div>
+              <div class="catalog-card-caption">Include this stylesheet in your Apps Script HTML Service template &lt;head&gt;.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">add-ons1.css</span></div>
+          </div>
+          <div class="catalog-preview">
+            <p style="margin:0 0 12px;">Default body typography uses <code>13px/18px arial, sans-serif</code> in <code>#222</code>.</p>
+            <div class="catalog-preview-grid">
+              <button class="action">Primary Action</button>
+              <button>Secondary</button>
+              <input type="text" value="Sample cell range" aria-label="Sample input">
+              <span class="secondary">11px helper caption</span>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css"&gt;</pre>
+        </div>
+      </section>
+
+      <!-- TYPOGRAPHY -->
+      <section class="catalog-section" data-section="typography">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Typography &amp; Text Utilities</h2>
+          <p class="catalog-section-desc">Headings, links, and semantic helper classes provided by <code>add-ons1.css</code>.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="h1 h2 h3 h4 h5 h6 headings typography">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Headings (h1 – h6)</div>
+              <div class="catalog-card-caption">All six heading levels share 16px/24px Arial in black (#000).</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">h1..h6</span></div>
+          </div>
+          <div class="catalog-preview">
+            <h1 style="margin:0 0 8px;">Heading 1 — 16px / 24px</h1>
+            <h2 style="margin:0 0 8px;">Heading 2 — 16px / 24px</h2>
+            <h3 style="margin:0;">Heading 3 — 16px / 24px</h3>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="a link hover text">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Links</div>
+              <div class="catalog-card-caption">Google blue (#15c) with underline on hover.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">a</span><span class="catalog-badge">a:hover</span></div>
+          </div>
+          <div class="catalog-preview">
+            <a href="#typography" onclick="return false;">View documentation</a> &nbsp;&middot;&nbsp;
+            <a href="#typography" onclick="return false;">Manage permissions</a>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;a href="#"&gt;View documentation&lt;/a&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="current error gray grey secondary small text utility">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Text Utility Classes</div>
+              <div class="catalog-card-caption">Status highlights, muted labels, and 11px secondary captions.</div>
+            </div>
+            <div class="catalog-badges">
+              <span class="catalog-badge">.current</span>
+              <span class="catalog-badge">.error</span>
+              <span class="catalog-badge">.gray / .grey</span>
+              <span class="catalog-badge">.secondary / .small</span>
+            </div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-preview-grid">
+              <div class="catalog-sample-item">
+                <span class="current">Active Step</span>
+                <span class="catalog-sample-caption">.current</span>
+              </div>
+              <div class="catalog-sample-item">
+                <span class="error">Invalid cell reference</span>
+                <span class="catalog-sample-caption">.error</span>
+              </div>
+              <div class="catalog-sample-item">
+                <span class="gray">Muted body text</span>
+                <span class="catalog-sample-caption">.gray / .grey</span>
+              </div>
+              <div class="catalog-sample-item">
+                <span class="secondary">11px helper caption</span>
+                <span class="catalog-sample-caption">.secondary / .small</span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;span class="current"&gt;Active Step&lt;/span&gt;
+&lt;span class="error"&gt;Invalid cell reference&lt;/span&gt;
+&lt;span class="gray"&gt;Muted body text&lt;/span&gt;
+&lt;span class="secondary"&gt;11px helper caption&lt;/span&gt;</pre>
+        </div>
+      </section>
+
+      <!-- CONTAINERS & LAYOUT -->
+      <section class="catalog-section" data-section="containers">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Containers &amp; Layout Helpers</h2>
+          <p class="catalog-section-desc">Spacing and absolute-positioning utilities for sidebar and dialog layouts.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="block inline spacing layout">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Block &amp; Inline Spacing</div>
+              <div class="catalog-card-caption"><code>.block + .block</code> adds 16px top margin; <code>.inline + .inline</code> adds 12px left margin.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">.block</span><span class="catalog-badge">.inline</span></div>
+          </div>
+          <div class="catalog-preview">
+            <div class="block" style="padding:10px 12px;background:#f8f9fa;border:1px solid #e9ecef;">First <code>.block</code></div>
+            <div class="block" style="padding:10px 12px;background:#f8f9fa;border:1px solid #e9ecef;">
+              Second <code>.block</code> (16px gap above):
+              <div style="margin-top:8px;">
+                <span class="inline" style="padding:4px 8px;background:#e8f0fe;">.inline 1</span>
+                <span class="inline" style="padding:4px 8px;background:#e8f0fe;">.inline 2 (12px gap)</span>
+                <span class="inline" style="padding:4px 8px;background:#e8f0fe;">.inline 3</span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;div class="block"&gt;First block&lt;/div&gt;
+&lt;div class="block"&gt;
+  &lt;span class="inline"&gt;Item 1&lt;/span&gt;
+  &lt;span class="inline"&gt;Item 2&lt;/span&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="top top-left top-right bottom bottom-left bottom-right button-bar position">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Corner &amp; Bar Positioning</div>
+              <div class="catalog-card-caption">Absolute positioning helpers shown inside a relative bounding box.</div>
+            </div>
+            <div class="catalog-badges">
+              <span class="catalog-badge">.top-left</span>
+              <span class="catalog-badge">.top-right</span>
+              <span class="catalog-badge">.bottom / .button-bar</span>
+              <span class="catalog-badge">.bottom-right / .button-bar-right</span>
+            </div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-pos-stage">
+              <div class="top-left catalog-pos-pill">.top / .top-left</div>
+              <div class="top-right catalog-pos-pill">.top-right</div>
+              <div class="bottom-left catalog-pos-pill">.bottom / .bottom-left / .button-bar</div>
+              <div class="bottom-right catalog-pos-pill">.bottom-right / .button-bar-right</div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;div class="top-left"&gt;Top Left&lt;/div&gt;
+&lt;div class="top-right"&gt;Top Right&lt;/div&gt;
+&lt;div class="button-bar"&gt;Bottom Left&lt;/div&gt;
+&lt;div class="button-bar-right"&gt;Bottom Right&lt;/div&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="zippy details summary collapsible accordion">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Zippy / Collapsible Sections (<code>&lt;details&gt;</code>)</div>
+              <div class="catalog-card-caption">
+                <code>add-ons1.css</code> has no built-in rules for <code>&lt;details&gt;</code> or <code>&lt;summary&gt;</code>, so native HTML zippies still expand/collapse using browser defaults.
+              </div>
+            </div>
+            <div class="catalog-badges">
+              <span class="catalog-badge">details</span>
+              <span class="catalog-badge">summary</span>
+            </div>
+          </div>
+          <div class="catalog-preview">
+            <div class="block">
+              <details open>
+                <summary style="cursor:pointer;font-weight:bold;">Native &lt;details&gt; (unstyled by add-ons1.css)</summary>
+                <div class="block form-group" style="margin-top:8px;">
+                  <label for="zipRange">Range</label>
+                  <input type="text" id="zipRange" value="D13:F17">
+                  <span class="secondary">Uses browser disclosure triangle + add-ons1.css form controls inside.</span>
+                </div>
+              </details>
+            </div>
+            <div class="block">
+              <details style="border:1px solid #ebebeb;border-radius:2px;">
+                <summary style="cursor:pointer;font-weight:bold;padding:8px 10px;background:#f5f5f5;">Lightly Framed Zippy (add-ons1.css palette)</summary>
+                <div style="padding:10px;border-top:1px solid #ebebeb;">
+                  <div class="block">
+                    <span class="gray">Minimal border &amp; padding keeps zippies tidy in a legacy fallback.</span>
+                  </div>
+                  <div class="block">
+                    <button type="button" class="action">Recalculate</button>
+                    <button type="button">Cancel</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;details open&gt;
+  &lt;summary&gt;Native Zippy&lt;/summary&gt;
+  &lt;div class="block form-group"&gt;
+    &lt;label&gt;Range&lt;/label&gt;
+    &lt;input type="text" value="D13:F17"&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</pre>
+        </div>
+      </section>
+
+      <!-- TABLES -->
+      <section class="catalog-section" data-section="tables">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Tables</h2>
+          <p class="catalog-section-desc">Data tables with subtle row dividers versus borderless <code>table.layout</code> grids.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="table th td data rows">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Standard Data Table</div>
+              <div class="catalog-card-caption">11px vertical cell padding, #acacac header border, #ebebeb row dividers, and no border on the last row.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">table</span><span class="catalog-badge">th</span><span class="catalog-badge">td</span></div>
+          </div>
+          <div class="catalog-preview">
+            <table style="width:100%;">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Range</th>
+                  <th>Column Input</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Loan Sensitivity</td>
+                  <td>D13:F17</td>
+                  <td>B6</td>
+                </tr>
+                <tr>
+                  <td>Tax Matrix</td>
+                  <td>D36:H40</td>
+                  <td>B6</td>
+                </tr>
+                <tr>
+                  <td>Row Sweep</td>
+                  <td>D25:H27</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Range&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Loan Sensitivity&lt;/td&gt;&lt;td&gt;D13:F17&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="table.layout borderless grid">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Layout Table</div>
+              <div class="catalog-card-caption">Strips borders and cell padding, aligning cells to the top.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">table.layout</span></div>
+          </div>
+          <div class="catalog-preview">
+            <table class="layout" style="width:100%;">
+              <tr>
+                <td style="width:120px;"><strong>Left Column</strong></td>
+                <td>Aligned cleanly to the top with zero borders or default row dividers.</td>
+              </tr>
+              <tr>
+                <td><strong>Second Row</strong></td>
+                <td>Useful for compact key-value pairs in narrow sidebars.</td>
+              </tr>
+            </table>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;table class="layout"&gt;
+  &lt;tr&gt;&lt;td&gt;Left&lt;/td&gt;&lt;td&gt;Right&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+        </div>
+      </section>
+
+      <!-- BUTTONS -->
+      <section class="catalog-section" data-section="buttons">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Buttons</h2>
+          <p class="catalog-section-desc">Classic Google UI button gradients, semantic color variants, and disabled states.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="button action blue create red green share variants">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Button Variants</div>
+              <div class="catalog-card-caption">Adjacent buttons automatically receive a 12px left margin.</div>
+            </div>
+            <div class="catalog-badges">
+              <span class="catalog-badge">button</span>
+              <span class="catalog-badge">.action / .blue</span>
+              <span class="catalog-badge">.create / .red</span>
+              <span class="catalog-badge">.green / .share</span>
+            </div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-preview-grid">
+              <div class="catalog-sample-item">
+                <button type="button">Default</button>
+                <span class="catalog-sample-caption">button</span>
+              </div>
+              <div class="catalog-sample-item">
+                <button type="button" class="action">Action</button>
+                <span class="catalog-sample-caption">.action / .blue</span>
+              </div>
+              <div class="catalog-sample-item">
+                <button type="button" class="create">Create</button>
+                <span class="catalog-sample-caption">.create / .red</span>
+              </div>
+              <div class="catalog-sample-item">
+                <button type="button" class="share">Share</button>
+                <span class="catalog-sample-caption">.green / .share</span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;button&gt;Default&lt;/button&gt;
+&lt;button class="action"&gt;Action&lt;/button&gt;
+&lt;button class="create"&gt;Create&lt;/button&gt;
+&lt;button class="share"&gt;Share&lt;/button&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="disabled button state">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Disabled States</div>
+              <div class="catalog-card-caption">Native <code>disabled</code> attribute on buttons or <code>.disabled</code> on <code>.button</code> elements.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">:disabled</span><span class="catalog-badge">.disabled</span></div>
+          </div>
+          <div class="catalog-preview">
+            <button type="button" disabled>Default</button>
+            <button type="button" class="blue" disabled>Blue</button>
+            <button type="button" class="red" disabled>Red</button>
+            <button type="button" class="green" disabled>Green</button>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;button disabled&gt;Default&lt;/button&gt;
+&lt;button class="blue" disabled&gt;Blue&lt;/button&gt;
+&lt;button class="red" disabled&gt;Red&lt;/button&gt;
+&lt;button class="green" disabled&gt;Green&lt;/button&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="a.button input button submit">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Anchor &amp; Input Buttons</div>
+              <div class="catalog-card-caption"><code>.button</code> renders an anchor or span with button dimensions; <code>input[type="button"]</code> and <code>submit</code> match <code>&lt;button&gt;</code>.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">.button</span><span class="catalog-badge">input[type=submit]</span></div>
+          </div>
+          <div class="catalog-preview">
+            <a class="button blue" href="#buttons" onclick="return false;" style="padding:0 12px;">Link .button</a>
+            <input type="button" value="Input Button">
+            <input type="submit" class="action" value="Submit">
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;a class="button blue" href="#"&gt;Link .button&lt;/a&gt;
+&lt;input type="button" value="Input Button"&gt;
+&lt;input type="submit" class="action" value="Submit"&gt;</pre>
+        </div>
+      </section>
+
+      <!-- FORMS -->
+      <section class="catalog-section" data-section="forms">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Forms &amp; Inputs</h2>
+          <p class="catalog-section-desc">Custom checkboxes, radios, selects, text fields, and <code>.form-group</code> stacking.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="checkbox radio input disabled label">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Checkboxes &amp; Radio Buttons</div>
+              <div class="catalog-card-caption">Custom-styled controls with disabled label dimming (<code>input:disabled + label</code>).</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">input[type=checkbox]</span><span class="catalog-badge">input[type=radio]</span></div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-preview-grid">
+              <div class="catalog-sample-item">
+                <div><input type="checkbox" id="cb1" checked><label for="cb1">Auto-focus on select</label></div>
+                <div><input type="checkbox" id="cb2"><label for="cb2">Include headers</label></div>
+                <div><input type="checkbox" id="cb3" disabled><label for="cb3">Disabled option</label></div>
+                <span class="catalog-sample-caption">Checkboxes</span>
+              </div>
+              <div class="catalog-sample-item">
+                <div><input type="radio" name="sweep" id="r1" checked><label for="r1">Column input</label></div>
+                <div><input type="radio" name="sweep" id="r2"><label for="r2">Row input</label></div>
+                <div><input type="radio" name="sweep" id="r3" disabled><label for="r3">Disabled radio</label></div>
+                <span class="catalog-sample-caption">Radio buttons</span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;input type="checkbox" id="cb1" checked&gt;&lt;label for="cb1"&gt;Auto-focus&lt;/label&gt;
+&lt;input type="radio" name="sweep" id="r1" checked&gt;&lt;label for="r1"&gt;Column input&lt;/label&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="select dropdown multiple">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Select Menus</div>
+              <div class="catalog-card-caption">Button-styled single select with disclosure arrows, plus multi-select list box.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">select</span><span class="catalog-badge">select[multiple]</span></div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-preview-grid" style="align-items:flex-start;">
+              <div class="catalog-sample-item">
+                <select aria-label="Sheet selector">
+                  <option>What-If Examples</option>
+                  <option>2018 Tax Calculator</option>
+                  <option>Loan Schedule</option>
+                </select>
+                <span class="catalog-sample-caption">Default select</span>
+              </div>
+              <div class="catalog-sample-item">
+                <select disabled aria-label="Disabled select">
+                  <option>Locked Sheet</option>
+                </select>
+                <span class="catalog-sample-caption">select:disabled</span>
+              </div>
+              <div class="catalog-sample-item">
+                <select multiple size="3" aria-label="Multiple select" style="min-width:160px;">
+                  <option selected>Column Input</option>
+                  <option>Row Input</option>
+                  <option>Named Range</option>
+                </select>
+                <span class="catalog-sample-caption">select[multiple]</span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;select&gt;
+  &lt;option&gt;What-If Examples&lt;/option&gt;
+  &lt;option&gt;2018 Tax Calculator&lt;/option&gt;
+&lt;/select&gt;
+&lt;select multiple size="3"&gt;...&lt;/select&gt;</pre>
+        </div>
+
+        <div class="catalog-card" data-keywords="form-group text textarea input fieldset legend">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">Form Groups, Fieldsets &amp; Text Inputs</div>
+              <div class="catalog-card-caption"><code>.form-group</code> stacks inputs below labels; <code>fieldset</code> frames grouped fields.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">.form-group</span><span class="catalog-badge">fieldset</span><span class="catalog-badge">textarea</span></div>
+          </div>
+          <div class="catalog-preview">
+            <fieldset style="max-width:420px;">
+              <legend>Data Table Configuration</legend>
+              <div class="form-group block">
+                <label for="fgName">Table Name</label>
+                <input type="text" id="fgName" value="Loan Amortization" style="width:100%;">
+              </div>
+              <div class="form-group block">
+                <label for="fgNotes">Notes</label>
+                <textarea id="fgNotes" rows="3" style="width:100%;">Varies APR (3%–6%) in column D.</textarea>
+              </div>
+            </fieldset>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;fieldset&gt;
+  &lt;legend&gt;Data Table Configuration&lt;/legend&gt;
+  &lt;div class="form-group block"&gt;
+    &lt;label for="fgName"&gt;Table Name&lt;/label&gt;
+    &lt;input type="text" id="fgName" value="Loan Amortization"&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre>
+        </div>
+      </section>
+
+      <!-- SIDEBAR PLAYGROUND -->
+      <section class="catalog-section" data-section="playground">
+        <div class="catalog-section-header">
+          <h2 class="catalog-section-title">Sidebar Mockup</h2>
+          <p class="catalog-section-desc">All <code>add-ons1.css</code> patterns combined inside a 300px Google Workspace sidebar frame.</p>
+        </div>
+
+        <div class="catalog-card" data-keywords="sidebar mockup playground full example">
+          <div class="catalog-card-header">
+            <div>
+              <div class="catalog-card-title">300px Add-On Sidebar</div>
+              <div class="catalog-card-caption">Combines <code>.sidebar</code>, <code>.block</code>, <code>.form-group</code>, <code>.secondary</code>, and <code>.bottom</code> action bar.</div>
+            </div>
+            <div class="catalog-badges"><span class="catalog-badge">.sidebar</span><span class="catalog-badge">.bottom</span></div>
+          </div>
+          <div class="catalog-preview">
+            <div class="catalog-sidebar-frame">
+              <div class="sidebar">
+                <div class="block form-group">
+                  <label for="sbRange"><strong>Table Range</strong></label>
+                  <input type="text" id="sbRange" value="'Examples'!D13:F17" style="width:100%;">
+                  <span class="secondary">A1 notation or Named Range</span>
+                </div>
+                <div class="block form-group">
+                  <label for="sbCol"><strong>Column Input Cell</strong></label>
+                  <input type="text" id="sbCol" value="B6" style="width:100%;">
+                </div>
+                <div class="block">
+                  <input type="checkbox" id="sbAuto" checked>
+                  <label for="sbAuto">Focus range on select</label>
+                </div>
+                <div class="block">
+                  <button type="button" class="action" id="sbRunBtn">Save &amp; Calc</button>
+                  <button type="button">Cancel</button>
+                </div>
+                <div class="block">
+                  <span class="gray" id="sbStatus">Ready.</span>
+                </div>
+              </div>
+              <div class="bottom">
+                <span class="gray">What-If Analysis &middot; <a href="#playground" onclick="return false;">Help</a></span>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-card-footer">
+            <button type="button" class="catalog-toggle-btn" data-toggle-code>Show HTML</button>
+            <button type="button" class="catalog-toggle-btn" data-copy-code>Copy</button>
+          </div>
+          <pre class="catalog-code">&lt;div class="sidebar"&gt;
+  &lt;div class="block form-group"&gt;
+    &lt;label for="sbRange"&gt;&lt;strong&gt;Table Range&lt;/strong&gt;&lt;/label&gt;
+    &lt;input type="text" id="sbRange" value="'Examples'!D13:F17"&gt;
+  &lt;/div&gt;
+  &lt;div class="block"&gt;
+    &lt;button class="action"&gt;Save &amp;amp; Calc&lt;/button&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="bottom"&gt;&lt;span class="gray"&gt;Footer&lt;/span&gt;&lt;/div&gt;</pre>
+        </div>
+      </section>
+
+      <div id="catalogEmpty" class="catalog-empty">
+        No components match your filter. Clear the search box to see everything.
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sections = [...document.querySelectorAll('.catalog-section')];
+      const navLinks = [...document.querySelectorAll('.catalog-nav-link[data-route]')];
+      const cards = [...document.querySelectorAll('.catalog-card')];
+      const searchInput = document.getElementById('catalogSearch');
+      const emptyBanner = document.getElementById('catalogEmpty');
+
+      function getRoute() {
+        const hash = (location.hash || '#overview').replace(/^#/, '');
+        if (hash === 'all') return 'all';
+        return sections.some(s => s.dataset.section === hash) ? hash : 'overview';
+      }
+
+      function renderRoute() {
+        const query = searchInput.value.trim().toLowerCase();
+        const route = query ? 'all' : getRoute();
+
+        navLinks.forEach(link => {
+          link.classList.toggle('is-active', !query && link.dataset.route === route);
+        });
+
+        let visibleCards = 0;
+        sections.forEach(section => {
+          const inRoute = route === 'all' || section.dataset.section === route;
+          if (!inRoute) {
+            section.classList.remove('is-visible');
+            return;
+          }
+
+          let sectionMatches = 0;
+          section.querySelectorAll('.catalog-card').forEach(card => {
+            const haystack = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+            const match = !query || haystack.includes(query);
+            card.style.display = match ? '' : 'none';
+            if (match) sectionMatches++;
+          });
+
+          section.classList.toggle('is-visible', sectionMatches > 0);
+          visibleCards += sectionMatches;
+        });
+
+        emptyBanner.style.display = visibleCards === 0 ? 'block' : 'none';
+      }
+
+      document.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-code]');
+        if (toggleBtn) {
+          const code = toggleBtn.closest('.catalog-card').querySelector('.catalog-code');
+          const open = code.classList.toggle('is-open');
+          toggleBtn.textContent = open ? 'Hide HTML' : 'Show HTML';
+          return;
+        }
+
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+          const text = copyBtn.closest('.catalog-card').querySelector('.catalog-code').textContent;
+          navigator.clipboard?.writeText(text);
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = prev; }, 1400);
+        }
+      });
+
+      const sbRunBtn = document.getElementById('sbRunBtn');
+      const sbStatus = document.getElementById('sbStatus');
+      if (sbRunBtn && sbStatus) {
+        sbRunBtn.addEventListener('click', () => {
+          sbStatus.textContent = 'Calculating ' + document.getElementById('sbRange').value + '…';
+          setTimeout(() => { sbStatus.textContent = 'Done.'; }, 700);
+        });
+      }
+
+      window.addEventListener('hashchange', renderRoute);
+      searchInput.addEventListener('input', renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
